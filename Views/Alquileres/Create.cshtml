@@ -1,0 +1,27 @@
+@model SistemaAlquilerVehiculos.Models.Alquiler
+
+@{
+    ViewData["Title"] = "Create Alquiler";
+}
+
+<div class="crud-shell">
+    <h1>Create</h1>
+    <h4>Alquiler</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-7">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <partial name="_AlquilerForm" model="Model" />
+                <div class="form-actions mt-3">
+                    <button type="submit" class="btn btn-primary">Create</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

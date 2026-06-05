@@ -1,0 +1,43 @@
+@model SistemaAlquilerVehiculos.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar Vehiculo";
+}
+
+<div class="detail-shell">
+    <div class="section-header mb-3">
+        <div>
+            <h1>Eliminar Vehiculo</h1>
+            <p class="text-danger mb-0">Confirme si desea eliminar este registro.</p>
+        </div>
+        <img src="@Model.ImagenUrl" alt="@Model.Descripcion" class="detail-image" />
+    </div>
+    <hr />
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Marca</dt>
+        <dd class="col-sm-9">@Model.Marca</dd>
+
+        <dt class="col-sm-3">Modelo</dt>
+        <dd class="col-sm-9">@Model.Modelo</dd>
+
+        <dt class="col-sm-3">Ano</dt>
+        <dd class="col-sm-9">@Model.Anio</dd>
+
+        <dt class="col-sm-3">Categoria</dt>
+        <dd class="col-sm-9">@Model.Categoria</dd>
+
+        <dt class="col-sm-3">Tipo de Vehiculo</dt>
+        <dd class="col-sm-9">@Model.TipoVehiculo</dd>
+
+        <dt class="col-sm-3">Disponible</dt>
+        <dd class="col-sm-9">@(Model.Disponible ? "Si" : "No")</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input asp-for="VehiculoId" type="hidden" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+        </div>
+    </form>
+</div>

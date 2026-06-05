@@ -1,0 +1,36 @@
+@using System.Globalization
+@model SistemaAlquilerVehiculos.Models.Alquiler
+
+@{
+    ViewData["Title"] = "Alquiler Details";
+    var cultura = CultureInfo.GetCultureInfo("es-EC");
+}
+
+<div class="detail-shell">
+    <h1>Details</h1>
+    <h4>Alquiler</h4>
+    <hr />
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Vehiculo</dt>
+        <dd class="col-sm-9">@Model.Vehiculo?.Descripcion</dd>
+
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">@Model.Cliente?.NombreCompleto</dd>
+
+        <dt class="col-sm-3">Fecha Inicio</dt>
+        <dd class="col-sm-9">@Model.FechaInicio.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-3">Fecha Fin</dt>
+        <dd class="col-sm-9">@Model.FechaFin.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9">@Model.Estado</dd>
+
+        <dt class="col-sm-3">Total</dt>
+        <dd class="col-sm-9">@Model.Total.ToString("C", cultura)</dd>
+    </dl>
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.AlquilerId" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+@model SistemaAlquilerVehiculos.Models.Vehiculo
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Marca" class="form-label"></label>
+        <input asp-for="Marca" class="form-control" />
+        <span asp-validation-for="Marca" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Modelo" class="form-label"></label>
+        <input asp-for="Modelo" class="form-control" />
+        <span asp-validation-for="Modelo" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Anio" class="form-label"></label>
+        <input asp-for="Anio" class="form-control" />
+        <span asp-validation-for="Anio" class="text-danger"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Categoria" class="form-label"></label>
+        <input asp-for="Categoria" class="form-control" />
+        <span asp-validation-for="Categoria" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="TipoVehiculo" class="form-label"></label>
+        <input asp-for="TipoVehiculo" class="form-control" />
+        <span asp-validation-for="TipoVehiculo" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="ImagenUrl" class="form-label"></label>
+        <input asp-for="ImagenUrl" class="form-control" />
+        <span asp-validation-for="ImagenUrl" class="text-danger"></span>
+        <small class="text-muted">Use rutas como <code>/images/vehiculo-suv.jpg</code> o <code>/images/tipos-vehiculos.webp</code>.</small>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CaracteristicasPrincipales" class="form-label"></label>
+        <textarea asp-for="CaracteristicasPrincipales" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="CaracteristicasPrincipales" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="UsosComunes" class="form-label"></label>
+        <textarea asp-for="UsosComunes" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="UsosComunes" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check mt-2">
+            <input asp-for="Disponible" class="form-check-input" />
+            <label asp-for="Disponible" class="form-check-label"></label>
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ImagenUrl))
+{
+    <div class="preview-panel mt-4">
+        <span class="preview-label">Vista previa</span>
+        <img src="@Model.ImagenUrl" alt="@Model.Descripcion" class="preview-image" />
+    </div>
+}

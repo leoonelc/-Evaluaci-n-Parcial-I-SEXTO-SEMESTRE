@@ -1,0 +1,27 @@
+@model SistemaAlquilerVehiculos.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Nuevo Vehiculo";
+}
+
+<div class="crud-shell">
+    <h1>Nuevo Vehiculo</h1>
+    <p class="text-muted">Registre una unidad nueva con su categoria, tipo, uso comun e imagen.</p>
+    <hr />
+    <div class="row">
+        <div class="col-lg-8">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <partial name="_VehiculoForm" model="Model" />
+                <div class="form-actions mt-3">
+                    <button type="submit" class="btn btn-primary">Guardar Vehiculo</button>
+                    <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

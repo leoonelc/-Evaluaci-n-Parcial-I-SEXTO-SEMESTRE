@@ -1,0 +1,28 @@
+@model SistemaAlquilerVehiculos.Models.Cliente
+
+@{
+    ViewData["Title"] = "Cliente Details";
+}
+
+<div class="detail-shell">
+    <h1>Details</h1>
+    <h4>Cliente</h4>
+    <hr />
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9">@Model.Nombre</dd>
+
+        <dt class="col-sm-3">Apellido</dt>
+        <dd class="col-sm-9">@Model.Apellido</dd>
+
+        <dt class="col-sm-3">Licencia</dt>
+        <dd class="col-sm-9">@Model.Licencia</dd>
+
+        <dt class="col-sm-3">Telefono</dt>
+        <dd class="col-sm-9">@Model.Telefono</dd>
+    </dl>
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.ClienteId" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

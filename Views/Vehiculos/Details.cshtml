@@ -1,0 +1,48 @@
+@model SistemaAlquilerVehiculos.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalle del Vehiculo";
+}
+
+<div class="detail-shell">
+    <div class="section-header mb-3">
+        <div>
+            <h1>Detalle del Vehiculo</h1>
+            <p class="text-muted mb-0">@Model.Descripcion</p>
+        </div>
+        <img src="@Model.ImagenUrl" alt="@Model.Descripcion" class="detail-image" />
+    </div>
+    <hr />
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Marca</dt>
+        <dd class="col-sm-9">@Model.Marca</dd>
+
+        <dt class="col-sm-3">Modelo</dt>
+        <dd class="col-sm-9">@Model.Modelo</dd>
+
+        <dt class="col-sm-3">Ano</dt>
+        <dd class="col-sm-9">@Model.Anio</dd>
+
+        <dt class="col-sm-3">Categoria</dt>
+        <dd class="col-sm-9">@Model.Categoria</dd>
+
+        <dt class="col-sm-3">Tipo de Vehiculo</dt>
+        <dd class="col-sm-9">@Model.TipoVehiculo</dd>
+
+        <dt class="col-sm-3">Caracteristicas</dt>
+        <dd class="col-sm-9">@Model.CaracteristicasPrincipales</dd>
+
+        <dt class="col-sm-3">Usos Comunes</dt>
+        <dd class="col-sm-9">@Model.UsosComunes</dd>
+
+        <dt class="col-sm-3">Imagen</dt>
+        <dd class="col-sm-9"><code>@Model.ImagenUrl</code></dd>
+
+        <dt class="col-sm-3">Disponible</dt>
+        <dd class="col-sm-9">@(Model.Disponible ? "Si" : "No")</dd>
+    </dl>
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.VehiculoId" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+    </div>
+</div>

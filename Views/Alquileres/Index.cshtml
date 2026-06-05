@@ -1,0 +1,58 @@
+@using System.Globalization
+@model IReadOnlyList<SistemaAlquilerVehiculos.Models.Alquiler>
+
+@{
+    ViewData["Title"] = "Alquileres";
+    var cultura = CultureInfo.GetCultureInfo("es-EC");
+}
+
+<div class="section-header">
+    <div>
+        <h1>Alquileres</h1>
+        <p class="text-muted mb-0">Relación entre clientes y vehículos alquilados.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</div>
+
+<div class="crud-shell">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Vehiculo</th>
+                <th>Cliente</th>
+                <th>Fecha Inicio</th>
+                <th>Fecha Fin</th>
+                <th>Estado</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Vehiculo?.Descripcion</td>
+                <td>@item.Cliente?.NombreCompleto</td>
+                <td>@item.FechaInicio.ToString("dd/MM/yyyy")</td>
+                <td>@item.FechaFin.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @if (item.Estado == "Activo")
+                    {
+                        <span class="status-pill status-pill--off">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="status-pill status-pill--ok">Finalizado</span>
+                    }
+                </td>
+                <td>@item.Total.ToString("C", cultura)</td>
+                <td class="table-actions">
+                    <a asp-action="Edit" asp-route-id="@item.AlquilerId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.AlquilerId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.AlquilerId">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

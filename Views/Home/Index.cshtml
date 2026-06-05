@@ -1,0 +1,112 @@
+@model SistemaAlquilerVehiculos.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero-section hero-grid mb-4">
+    <div>
+        <span class="eyebrow">Proyecto Web en .NET</span>
+        <h1 class="display-5 fw-bold mb-3">Sistema de Gestion de Alquiler de Vehiculos</h1>
+        <p class="lead mb-4">
+            Administre vehiculos, clientes y alquileres con SQL Server, migraciones y un catalogo base de tipos de vehiculos.
+        </p>
+        <div class="hero-actions">
+            <a asp-controller="Vehiculos" asp-action="Index" class="btn btn-primary">Ver Vehiculos</a>
+            <a asp-controller="Alquileres" asp-action="Index" class="btn btn-outline-primary">Ver Alquileres</a>
+        </div>
+    </div>
+    <div class="hero-gallery">
+        <img src="~/images/vehiculo-suv.jpg" alt="Vehiculo SUV" class="hero-image hero-image--focus" />
+        <img src="~/images/tipos-vehiculos.webp" alt="Tipos de vehiculos" class="hero-image" />
+    </div>
+</section>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h2>@Model.TotalVehiculos</h2>
+            <p>Total de vehiculos</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h2>@Model.VehiculosDisponibles</h2>
+            <p>Vehiculos disponibles</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h2>@Model.TotalClientes</h2>
+            <p>Clientes registrados</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card">
+            <h2>@Model.AlquileresActivos</h2>
+            <p>Alquileres activos</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-4">
+        <div class="feature-card">
+            <h3>Vehiculos</h3>
+            <p>Registre marca, modelo, ano, categoria, tipo, usos e imagen para cada unidad disponible.</p>
+            <a asp-controller="Vehiculos" asp-action="Index" class="btn btn-primary">Ir a Vehiculos</a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="feature-card">
+            <h3>Clientes</h3>
+            <p>Guarde nombre, apellido, licencia y telefono de cada persona que alquila un vehiculo.</p>
+            <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary">Ir a Clientes</a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="feature-card">
+            <h3>Alquileres</h3>
+            <p>Controle los prestamos activos y finalizados conectando vehiculos con clientes.</p>
+            <a asp-controller="Alquileres" asp-action="Index" class="btn btn-primary">Ir a Alquileres</a>
+        </div>
+    </div>
+</div>
+
+<section class="crud-shell mb-4">
+    <div class="section-header">
+        <div>
+            <h2 class="mb-1">Catalogo de tipos de vehiculos</h2>
+            <p class="text-muted mb-0">Guia base para clasificar unidades segun categoria, caracteristicas y uso comun.</p>
+        </div>
+        <span class="count-badge">@Model.CatalogoTipos.Count tipos base</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Categoria</th>
+                    <th>Tipo de Vehiculo</th>
+                    <th>Caracteristicas Principales</th>
+                    <th>Usos Comunes</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var tipo in Model.CatalogoTipos)
+            {
+                <tr>
+                    <td>
+                        <img src="@tipo.ImagenUrl" alt="@tipo.TipoVehiculo" class="thumb-image" />
+                    </td>
+                    <td>@tipo.Categoria</td>
+                    <td class="fw-semibold">@tipo.TipoVehiculo</td>
+                    <td>@tipo.CaracteristicasPrincipales</td>
+                    <td>@tipo.UsosComunes</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

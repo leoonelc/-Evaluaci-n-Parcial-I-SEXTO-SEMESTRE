@@ -1,0 +1,41 @@
+@model SistemaAlquilerVehiculos.Models.Alquiler
+
+<div class="mb-3">
+    <label asp-for="VehiculoId" class="form-label"></label>
+    <select asp-for="VehiculoId" asp-items="ViewBag.Vehiculos" class="form-select">
+        <option value="">Seleccione un vehiculo</option>
+    </select>
+    <span asp-validation-for="VehiculoId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ClienteId" class="form-label"></label>
+    <select asp-for="ClienteId" asp-items="ViewBag.Clientes" class="form-select">
+        <option value="">Seleccione un cliente</option>
+    </select>
+    <span asp-validation-for="ClienteId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="FechaInicio" class="form-label"></label>
+    <input asp-for="FechaInicio" class="form-control" type="date" />
+    <span asp-validation-for="FechaInicio" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="FechaFin" class="form-label"></label>
+    <input asp-for="FechaFin" class="form-control" type="date" />
+    <span asp-validation-for="FechaFin" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Estado" class="form-label"></label>
+    <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select"></select>
+    <span asp-validation-for="Estado" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Total" class="form-label"></label>
+    <input asp-for="Total" class="form-control" type="number" step="0.01" min="0" />
+    <span asp-validation-for="Total" class="text-danger"></span>
+</div>

@@ -1,0 +1,28 @@
+@model SistemaAlquilerVehiculos.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Editar Vehiculo";
+}
+
+<div class="crud-shell">
+    <h1>Editar Vehiculo</h1>
+    <p class="text-muted">Actualice los datos de la unidad seleccionada.</p>
+    <hr />
+    <div class="row">
+        <div class="col-lg-8">
+            <form asp-action="Edit">
+                <input asp-for="VehiculoId" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <partial name="_VehiculoForm" model="Model" />
+                <div class="form-actions mt-3">
+                    <button type="submit" class="btn btn-primary">Actualizar Vehiculo</button>
+                    <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

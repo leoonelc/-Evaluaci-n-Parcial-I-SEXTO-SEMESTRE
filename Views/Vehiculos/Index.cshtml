@@ -1,0 +1,69 @@
+@model IReadOnlyList<SistemaAlquilerVehiculos.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Vehiculos";
+}
+
+<div class="section-header">
+    <div>
+        <h1>Vehiculos</h1>
+        <p class="text-muted mb-0">Listado general con 50 unidades, categoria, tipo, usos y disponibilidad.</p>
+    </div>
+    <div class="header-actions">
+        <span class="count-badge">@Model.Count registros</span>
+        <a asp-action="Create" class="btn btn-primary">Nuevo Vehiculo</a>
+    </div>
+</div>
+
+<div class="crud-shell mb-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
+                    <th>Categoria</th>
+                    <th>Tipo de Vehiculo</th>
+                    <th>Caracteristicas</th>
+                    <th>Usos Comunes</th>
+                    <th>Disponible</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="@item.ImagenUrl" alt="@item.Descripcion" class="thumb-image" />
+                    </td>
+                    <td class="fw-semibold">@item.Marca</td>
+                    <td>@item.Modelo</td>
+                    <td>@item.Anio</td>
+                    <td>@item.Categoria</td>
+                    <td>@item.TipoVehiculo</td>
+                    <td>@item.CaracteristicasPrincipales</td>
+                    <td>@item.UsosComunes</td>
+                    <td>
+                        @if (item.Disponible)
+                        {
+                            <span class="status-pill status-pill--ok">Si</span>
+                        }
+                        else
+                        {
+                            <span class="status-pill status-pill--off">No</span>
+                        }
+                    </td>
+                    <td class="table-actions">
+                        <a asp-action="Edit" asp-route-id="@item.VehiculoId">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.VehiculoId">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.VehiculoId">Eliminar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
